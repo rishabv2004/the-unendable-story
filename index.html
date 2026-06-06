@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Story of Verma Ji & Pandat Ji</title>
+    <link rel="shortcut icon" href="images/cover.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            height: 100%; background-color: #1a1a1a;
+            background-image: radial-gradient(circle, #2a2a2a 0%, #0a0a0a 100%);
+            font-family: 'Lora', serif; overflow: hidden; touch-action: none; 
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        #intro-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: #000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+        
+        .intro-content { text-align: center; color: #d4af37; z-index: 2; padding: 20px; }
+        .intro-content h1 { font-family: 'Cinzel', serif; font-size: 36px; margin-bottom: 10px; }
+        .intro-content p { font-family: 'Great Vibes', cursive; font-size: 32px; color: #fff; margin-bottom: 40px; }
+        
+        .start-btn {
+            background: transparent; border: 1px solid #d4af37; color: #d4af37; padding: 15px 40px; font-size: 14px; font-family: 'Cinzel', serif; border-radius: 5px; cursor: pointer; transition: 0.4s; text-transform: uppercase;
+        }
+        .start-btn:hover { background: rgba(212, 175, 55, 0.1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+
+        .book-wrapper {
+            opacity: 0; visibility: hidden; transition: opacity 2s ease 0.5s; filter: drop-shadow(0 0 30px rgba(0,0,0,0.8));
+        }
+
+        .page {
+            background-color: #121212; position: relative; overflow: hidden; border: 1px solid #333;
+        }
+
+        .page.--hard { background-color: #0d0d0d; border: 2px solid #d4af37; }
+        
+        .page::after { content: ''; position: absolute; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .page:nth-child(even)::after { background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 15%); }
+        .page:nth-child(odd)::after { background: linear-gradient(to left, rgba(0,0,0,0.7) 0%, transparent 15%); }
+
+        /* TEXT STYLING */
+        .chapter-title { font-family: 'Cinzel', serif; font-size: 20px; color: #d4af37; margin-bottom: 10px; text-shadow: 2px 2px 5px #000; }
+        .story-text { font-size: 14px; line-height: 1.6; color: #e0e0e0; text-align: justify; text-shadow: 1px 1px 3px #000; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="/audio/atif.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <h1>Our Journey</h1>
+            <p>A Digital Storybook</p>
+            <button class="start-btn" onclick="openBook()">Open The Book</button>
+        </div>
+    </div>
+
+    <div class="book-wrapper" id="book-wrapper">
+        <div id="book">
+            
+            <!-- COVER PAGE -->
+            <div class="page --hard">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 3;">
+                    <div style="border: 2px solid #d4af37; padding: 40px 20px;">
+                        <h1 style="font-family: 'Cinzel', serif; font-size: 28px; color: #d4af37; margin-bottom: 15px;">Verma Ji<br>&<br>Pandat Ji</h1>
+                        <h3 style="font-family: 'Great Vibes', cursive; font-size: 24px; color: #fff; font-weight: normal;"><u> From Screens to Soulmates</u></h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLANK INNER PAGE -->
+           <!-- COVER PAGE -->
+            <div class="page --hard">
+                <img src="images/cover.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                
+                <!-- Dark gradient so text is easily readable -->
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 2;"></div>
+                
+                <!-- Aapka Custom Text -->
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; z-index: 3; padding: 60px 20px;">
+                    
+                    <!-- <div style="margin-top: 20px;">
+                        <h1 style="font-family: 'Cinzel', serif; font-size: 32px; color: #d4af37; text-shadow: 2px 2px 10px #000;">Verma Ji<br>&<br>Pandat Ji</h1>
+                    </div> -->
+
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="font-family: 'Great Vibes', cursive; font-size: 28px; color: #fff; font-weight: normal; text-shadow: 2px 2px 10px #000;">A Love Story</h3>
+                        <p style="font-family: 'Lora', serif; font-size: 12px; color: #aaa; margin-top: 10px; letter-spacing: 2px;">EST. 2024</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SCENE 1 -->
+            <div class="page">
+                <img src="images/1.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 45%, transparent 100%); z-index: 2;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; z-index: 3;">
+                    <h2 class="chapter-title">1. Connected Hearts</h2>
+                    <p class="story-text">Baat October 2024 ki hai. BCA ki online class mein screen ke us paar ek dosti shuru ho rahi thi. Ek senior ladka aur ek 1st semester ki junior. Us waqt kisne socha tha ki notes share karte-karte dil bhi share ho jayenge?</p>
+                </div>
+            </div>
+
+            <!-- SCENE 2 -->
+            <div class="page">
+                <img src="images/2.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 45%, transparent 100%); z-index: 2;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; z-index: 3;">
+                    <h2 class="chapter-title">2. Our Little Secret</h2>
+                    <p class="story-text">Wo college ke washroom ki chaar deewari aur hamara wo pehla deep hug... Dhadkanein itni tez thi ki shor kar rahi thi. Un 4-5 mulakaton mein jo sukoon tha, wo duniya ki kisi aur jagah mein kahan.</p>
+                </div>
+            </div>
+
+            <!-- SCENE 3 -->
+            <div class="page">
+                <img src="images/3.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 45%, transparent 100%); z-index: 2;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; z-index: 3;">
+                    <h2 class="chapter-title">3. Walking Through Time</h2>
+                    <p class="story-text">Delhi ka Purana Quila aur hath mein tumhara hath. Us din humne sirf jagah explore nahi ki, ek dusre ko aur kareeb se jaana. Khuli hawa, dhup, aur ek doosre ka sath.</p>
+                </div>
+            </div>
+
+            <!-- SCENE 4 -->
+            <div class="page">
+                <img src="images/4.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 45%, transparent 100%); z-index: 2;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; z-index: 3;">
+                    <h2 class="chapter-title">4. Through Thick & Thin</h2>
+                    <p class="story-text">Jahan pyaar deep hota hai, wahan darr bhi lagta hai. Wo tension wale pal, wo condom fatne ka darr aur period delay ki ghabrahat... Par un serious moments ne hi sikhaya ki hum ek doosre ke liye kitne solid hain.</p>
+                </div>
+            </div>
+
+            <!-- SCENE 5 -->
+            <div class="page">
+                <img src="images/5.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 45%, transparent 100%); z-index: 2;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; z-index: 3;">
+                    <h2 class="chapter-title">5. Slices of Pizza & Love</h2>
+                    <p class="story-text">Pizza Goodness, Heart Slice, aur Continental Cafe... Ye sirf jagah nahi, humari love story ke milestones hain. Har bite aur har coffee date ke sath humara bond aur strong hota gaya.</p>
+                </div>
+            </div>
+
+            <!-- SCENE 6 -->
+            <div class="page">
+                <img src="images/6.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 45%, transparent 100%); z-index: 2;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; z-index: 3;">
+                    <h2 class="chapter-title">6. Sweet Nothings</h2>
+                    <p class="story-text">Raat ko roz baatein karna, din bhar ki chhoti-chhoti cheezein share karna, thodi nok-jhok aur bahut saara pyaar. Ye raat ki calls hi toh mere din ka sabse sukoon wala hissa hain.</p>
+                </div>
+            </div>
+
+            <!-- SCENE 7 -->
+            <div class="page">
+                <img src="images/7.png" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 45%, transparent 100%); z-index: 2;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; z-index: 3;">
+                    <h2 class="chapter-title">7. A Shared Horizon</h2>
+                    <p class="story-text">Aaj hum dono school mein sath hain. Main apne Government Teacher ke sapne ke peeche, aur meri Pandat ji apne SSC CGL ki taiyari mein. Safar abhi lamba hai, par jab tak tum sath ho, manzil khoobsurat lagti hai.</p>
+                </div>
+            </div>
+
+            <!-- BACK COVER -->
+            <div class="page --hard">
+                <div style="display: flex; justify-content: center; align-items: center; height: 100%; flex-direction: column;">
+                    <h3 style="font-family: 'Great Vibes', cursive; color: #d4af37; font-size: 30px;">To Be Continued...</h3>
+                    <p style="margin-top: 20px; font-size: 12px; color: #666;">Made with ❤️ by Verma Ji</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+
+    <script>
+        let book;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookElement = document.getElementById('book');
+            
+            book = new St.PageFlip(bookElement, {
+                width: 350, height: 600, size: "stretch", minWidth: 315, maxWidth: 1000, minHeight: 420, maxHeight: 1350, maxShadowOpacity: 0.5, showCover: true, mobileScrollSupport: false
+            });
+
+            book.loadFromHTML(document.querySelectorAll('.page'));
+        });
+
+        function openBook() {
+            // 1. Play Background Music
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.5;
+            audio.play().catch(e => console.log("Audio playing issue"));
+
+            // 2. Hide the Intro Black Screen
+            const intro = document.getElementById('intro-overlay');
+            intro.style.opacity = '0';
+            setTimeout(() => { intro.style.visibility = 'hidden'; }, 1500);
+
+            // 3. Show the Book
+            const bookWrapper = document.getElementById('book-wrapper');
+            bookWrapper.style.visibility = 'visible';
+            bookWrapper.style.opacity = '1';
+
+            // Auto-flip wali line hata di gayi hai!
+            // Ab book cover page par hi ruki rahegi jab tak aap khud swipe nahi karte.
+        }
+    </script>
+</body>
+</html>
